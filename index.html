@@ -89,6 +89,23 @@ h1 em{font-style:normal;color:var(--bulb)}
 .fact .v{font-size:26px;font-weight:600;line-height:1.2;letter-spacing:.01em}
 .fact .s{font-size:12px;color:var(--muted);line-height:1.45}
 @media (max-width:560px){.facts{grid-template-columns:1fr 1fr}}
+.wx{background:var(--card);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:var(--r);padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.wx-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted)}
+.wx-h b{color:var(--ink);font-size:13.5px}
+.wx-meta{display:flex;align-items:center;gap:8px}
+.wx-tag{font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:99px;background:var(--pine-soft);color:var(--pine)}
+.wx-ref{background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:2px 9px;font-size:11px}
+.wx-ref:hover{color:var(--ink);border-color:var(--pine)}
+.wx-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media (max-width:560px){.wx-grid{grid-template-columns:repeat(5,minmax(92px,1fr));overflow-x:auto;scrollbar-width:none;padding-bottom:2px}}
+.wx-d{border:1px solid var(--line);border-radius:10px;padding:9px 8px;text-align:center;display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.02)}
+.wx-d.zao{border-color:rgba(255,203,125,.38);background:var(--amber-soft)}
+.wx-d .wd{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.wx-d .wl{font-size:11px;color:var(--pine);font-weight:700}
+.wx-d.zao .wl{color:var(--amber)}
+.wx-d .wi{font-size:20px;line-height:1.25}
+.wx-d .wt{font-family:var(--f-mono);font-size:13px;font-weight:600}
+.wx-d .wp{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
 .pack{background:var(--card);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);border-radius:var(--r);padding:4px 16px}
 .pack-h{padding:12px 0 4px;font-weight:700;display:flex;align-items:center}
 .pack:not(.open) #packList li:nth-child(n+4),.pack:not(.open) .tip{display:none}
@@ -233,12 +250,19 @@ dialog::backdrop{background:rgba(10,14,22,.6);backdrop-filter:blur(3px)}
   <section class="prep" id="prep">
     <h2 class="sec-title" data-ja="出発前に">出發前</h2>
     <div class="facts">
-      <div class="fact"><span class="k" data-ja="仙台・12月の気温">仙台 12 月氣溫</span><b class="v mono">9° / 1°</b><span class="s" data-ja="最高 / 最低の平年値。晴れの日が多い">平均高溫 / 低溫，多數是晴天</span></div>
-      <div class="fact"><span class="k" data-ja="蔵王の山あい">藏王山區</span><b class="v mono">3° / −4°</b><span class="s" data-ja="雪が積もり、風が冷たい">有積雪，風很冷</span></div>
-      <div class="fact"><span class="k" data-ja="日の入り">日落</span><b class="v mono">16:20</b><span class="s" data-ja="日の出 6:45。暗くなるのが早い">日出約 6:45，天黑得很早</span></div>
+      <div class="fact" id="f-sendai"><span class="k" data-ja="仙台・12月中旬の気温">仙台 12 月中旬氣溫</span><b class="v mono">7° / 0°</b><span class="s" data-ja="日中は5〜7°、夜は0°前後。晴れの日が多い">白天約 5–7°、夜間約 0°，多數是晴天</span></div>
+      <div class="fact" id="f-zao"><span class="k" data-ja="蔵王・遠刈田温泉">藏王・遠刈田山區</span><b class="v mono">4° / −3°</b><span class="s" data-ja="標高が高く風が冷たい。雪が降りやすい">海拔較高風冷，容易飄雪或積雪</span></div>
+      <div class="fact" id="f-sun"><span class="k" data-ja="日の入り">日落</span><b class="v mono">16:17</b><span class="s" data-ja="日の出 6:45。暗くなるのが早い">日出約 6:45，天黑得很早</span></div>
       <div class="fact"><span class="k" data-ja="フライト">飛行時間</span><b class="v mono">4h25m</b><span class="s" data-ja="行き HB360。帰り UO891 は約5時間">去程 HB360；回程 UO891 約 5 小時</span></div>
       <div class="fact"><span class="k" data-ja="時差">時差</span><b class="v mono">+1h</b><span class="s" data-ja="日本は香港より1時間早い">日本比香港快 1 小時</span></div>
-      <div class="fact"><span class="k" data-ja="雪の確率">降雪機率</span><b class="v mono">≈ 35%</b><span class="s" data-ja="仙台市内は3日に1日ほど小雪。蔵王はほぼ毎日雪">仙台市區約三天一次小雪；藏王山區幾乎天天下</span></div>
+      <div class="fact" id="f-snow"><span class="k" data-ja="雪の確率">降雪機率</span><b class="v mono">≈ 35%</b><span class="s" data-ja="仙台市内は時々小雪。蔵王は雪やみぞれに注意">仙台市區偶有小雪；藏王山區降雪機率高</span></div>
+    </div>
+    <div class="wx" id="wxBox">
+      <div class="wx-h">
+        <div><b data-ja="12/16–20 天気予報">12/16–20 每日天氣預報</b> <span id="wxNow"></span></div>
+        <div class="wx-meta"><span class="wx-tag" id="wxSrc" data-ja="読み込み中…">讀取中…</span><button class="wx-ref" id="wxRefresh" type="button" data-ja="更新">重新整理</button></div>
+      </div>
+      <div class="wx-grid" id="wxGrid"></div>
     </div>
     <div class="pack" id="pack">
       <div class="pack-h"><span data-ja="持ち物チェック">行李清單</span> <span class="count mono" id="packCount"></span></div>
@@ -406,13 +430,14 @@ dialog::backdrop{background:rgba(10,14,22,.6);backdrop-filter:blur(3px)}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // language
-  let lang='zh';
+  let lang='zh', renderWeather=()=>{};
   $$('[data-ja]').forEach(el=>el.dataset.zh=el.innerHTML);
   function setLang(l){
     lang=l;
     $$('[data-ja]').forEach(el=>el.innerHTML=el.dataset[lang]);
     $('#langBtn').textContent=lang==='zh'?'日本語':'繁體中文';
     document.documentElement.lang=lang==='zh'?'zh-Hant':'ja';
+    renderWeather();
   }
   $('#langBtn').addEventListener('click',()=>setLang(lang==='zh'?'ja':'zh'));
   setLang('ja'); // Japanese by default
@@ -577,6 +602,114 @@ dialog::backdrop{background:rgba(10,14,22,.6);backdrop-filter:blur(3px)}
   });
   addEventListener('resize',()=>{if(!cv.hidden)size()});
   $('#snowBtn').click(); // snow on by default
+
+  // live weather forecast (Open-Meteo, 16-day forecast for Sendai & Miyagi-Zao)
+  const TRIP=[
+    {date:'2026-12-16',label:'12/16',wdJa:'水',wdZh:'三',loc:'sendai',placeJa:'仙台',placeZh:'仙台'},
+    {date:'2026-12-17',label:'12/17',wdJa:'木',wdZh:'四',loc:'sendai',placeJa:'仙台',placeZh:'仙台'},
+    {date:'2026-12-18',label:'12/18',wdJa:'金',wdZh:'五',loc:'zao',placeJa:'蔵王',placeZh:'藏王'},
+    {date:'2026-12-19',label:'12/19',wdJa:'土',wdZh:'六',loc:'sendai',placeJa:'蔵王→仙台',placeZh:'藏王→仙台'},
+    {date:'2026-12-20',label:'12/20',wdJa:'日',wdZh:'日',loc:'sendai',placeJa:'仙台',placeZh:'仙台'}
+  ];
+  const wxMeta=c=>{
+    if(c===0) return ['☀️','快晴','晴朗'];
+    if(c<=2) return ['⛅','晴れ時々曇り','晴時多雲'];
+    if(c===3) return ['☁️','曇り','多雲'];
+    if(c===45||c===48) return ['🌫️','霧','有霧'];
+    if((c>=51&&c<=67)||(c>=80&&c<=82)) return ['🌧️','雨','有雨'];
+    if((c>=71&&c<=77)||c===85||c===86) return ['❄️','雪','降雪'];
+    if(c>=95) return ['⛈️','雷雨','雷雨'];
+    return ['🌤️','くもり','多雲'];
+  };
+  let wxState=null;
+  renderWeather=function(){
+    const isJa=lang==='ja', srcEl=$('#wxSrc'), nowEl=$('#wxNow'), grid=$('#wxGrid');
+    if(!wxState){
+      srcEl.textContent=isJa?'平年目安':'平年參考值';
+      nowEl.textContent='';
+      grid.innerHTML=TRIP.map(t=>{
+        const zao=t.loc==='zao';
+        return `<div class="wx-d${zao?' zao':''}"><span class="wd">${t.label} ${isJa?t.wdJa:t.wdZh}</span><span class="wl">${isJa?t.placeJa:t.placeZh}</span><span class="wi">${zao?'❄️':'⛅'}</span><span class="wt">${zao?'4° / −3°':'7° / 0°'}</span><span class="wp">${zao?'❄ 60%':'≈ 35%'}</span></div>`;
+      }).join('');
+      return;
+    }
+    const {s,z}=wxState;
+    const findDay=(d,date)=>{const i=d.daily.time.indexOf(date); return i>=0?i:-1;};
+    const sCur=s.current?`${Math.round(s.current.temperature_2m)}°C ${wxMeta(s.current.weather_code)[0]}`:'';
+    nowEl.textContent=sCur?`· ${(isJa?'現在の仙台':'目前仙台')} ${sCur}`:'';
+
+    const tripIndicesS=TRIP.map(t=>findDay(s,t.date)).filter(i=>i>=0);
+    const hasTripForecast=tripIndicesS.length>0;
+    srcEl.textContent=hasTripForecast?(isJa?'Open-Meteo ライブ予報':'Open-Meteo 即時預報'):(isJa?'現在気温＋平年値':'即時氣溫＋平年參考');
+
+    if(hasTripForecast){
+      const sMax=Math.round(Math.max(...tripIndicesS.map(i=>s.daily.temperature_2m_max[i])));
+      const sMin=Math.round(Math.min(...tripIndicesS.map(i=>s.daily.temperature_2m_min[i])));
+      $('#f-sendai .v').textContent=`${sMax}° / ${sMin}°`;
+      const curStr=s.current?`${Math.round(s.current.temperature_2m)}°`:'';
+      $('#f-sendai .s').textContent=isJa?`12/16–20 の仙台予想範囲${curStr?`（現在 ${curStr}）`:''}`:`12/16–20 仙台預報溫度範圍${curStr?`（目前 ${curStr}）`:''}`;
+
+      const zi=findDay(z,'2026-12-18');
+      if(zi>=0){
+        const zMax=Math.round(z.daily.temperature_2m_max[zi]), zMin=Math.round(z.daily.temperature_2m_min[zi]);
+        $('#f-zao .v').textContent=`${zMax}° / ${zMin}°`;
+        const zSnow=(z.daily.snowfall_sum?.[zi]??0);
+        $('#f-zao .s').textContent=zSnow>0?(isJa?`12/18 蔵王の予想降雪 ${zSnow.toFixed(1)} cm`:`12/18 藏王預估降雪 ${zSnow.toFixed(1)} cm`):(isJa?'12/18 遠刈田・蔵王の最新予報':'12/18 遠刈田・藏王最新預報');
+      }
+
+      const sunIdx=findDay(s,'2026-12-17')>=0?findDay(s,'2026-12-17'):tripIndicesS[0];
+      const sr=s.daily.sunrise?.[sunIdx]?.slice(11,16), ss=s.daily.sunset?.[sunIdx]?.slice(11,16);
+      if(ss){
+        $('#f-sun .v').textContent=ss;
+        if(sr) $('#f-sun .s').textContent=isJa?`日の出 ${sr}。暗くなるのが早い`:`日出約 ${sr}，天黑得很早`;
+      }
+
+      const maxProb=Math.max(...TRIP.map(t=>{
+        const src=t.loc==='zao'?z:s, i=findDay(src,t.date);
+        return i>=0?(src.daily.precipitation_probability_max?.[i]??0):0;
+      }));
+      const totalSnow=TRIP.reduce((acc,t)=>{
+        const src=t.loc==='zao'?z:s, i=findDay(src,t.date);
+        return acc+(i>=0?(src.daily.snowfall_sum?.[i]??0):0);
+      },0);
+      $('#f-snow .v').textContent=`${maxProb}%`;
+      $('#f-snow .s').textContent=totalSnow>0?(isJa?`期間中の予想降雪計 ${totalSnow.toFixed(1)} cm`:`期間預估總降雪 ${totalSnow.toFixed(1)} cm`):(isJa?'12/16–20 の最大降水確率':'12/16–20 期間最高降水／降雪機率');
+    }
+
+    grid.innerHTML=TRIP.map(t=>{
+      const src=t.loc==='zao'?z:s, i=findDay(src,t.date), zao=t.loc==='zao';
+      if(i<0){
+        return `<div class="wx-d${zao?' zao':''}"><span class="wd">${t.label} ${isJa?t.wdJa:t.wdZh}</span><span class="wl">${isJa?t.placeJa:t.placeZh}</span><span class="wi">${zao?'❄️':'⛅'}</span><span class="wt">${zao?'4° / −3°':'7° / 0°'}</span><span class="wp">${zao?'❄ 60%':'≈ 35%'}</span></div>`;
+      }
+      const [icon,descJa,descZh]=wxMeta(src.daily.weather_code[i]);
+      const hi=Math.round(src.daily.temperature_2m_max[i]), lo=Math.round(src.daily.temperature_2m_min[i]);
+      const prob=src.daily.precipitation_probability_max?.[i];
+      const snow=src.daily.snowfall_sum?.[i]??0;
+      const pTxt=snow>0?`❄ ${snow.toFixed(1)}cm`:(prob!=null?`💧 ${prob}%`:(isJa?descJa:descZh));
+      return `<div class="wx-d${zao?' zao':''}" title="${isJa?descJa:descZh}"><span class="wd">${t.label} ${isJa?t.wdJa:t.wdZh}</span><span class="wl">${isJa?t.placeJa:t.placeZh}</span><span class="wi">${icon}</span><span class="wt">${hi}° / ${lo}°</span><span class="wp">${pTxt}</span></div>`;
+    }).join('');
+  };
+
+  async function loadWeather(){
+    const srcEl=$('#wxSrc');
+    srcEl.textContent=lang==='ja'?'更新中…':'更新中…';
+    const q='current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,sunrise,sunset&timezone=Asia%2FTokyo&forecast_days=16';
+    try{
+      const [s,z]=await Promise.all([
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=38.2682&longitude=140.8694&${q}`).then(r=>{if(!r.ok)throw 0;return r.json()}),
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=38.1225&longitude=140.5625&${q}`).then(r=>{if(!r.ok)throw 0;return r.json()})
+      ]);
+      if(!s?.daily?.time||!z?.daily?.time) throw 0;
+      wxState={s,z};
+      renderWeather();
+    }catch(e){
+      wxState=null;
+      renderWeather();
+    }
+  }
+  $('#wxRefresh').addEventListener('click',loadWeather);
+  renderWeather();
+  loadWeather();
 })();
 </script>
 
